@@ -241,3 +241,6 @@ textarea.draft:focus { outline: 2px solid rgba(13, 148, 136, .3); border-color: 
   .sheet { background: var(--card); }
   .tile { background: var(--card); }
 }
+
+/* xmind 标星重点题目 */
+.hotstar { display: inline-block; margin-left: 3px; font-size: 1.05em; color: #f59e0b; vertical-align: -1px; line-height: 1; }

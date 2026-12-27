@@ -165,8 +165,12 @@
 
     var qhtml = fmt(q.q);
     if (q.hot) {
-      if (/<\/p>\s*$/.test(qhtml)) qhtml = qhtml.replace(/<\/p>\s*$/, ' <span class="hotstar" title="xmind 标星重点">⭐</span></p>');
-      else qhtml += '<span class="hotstar" title="xmind 标星重点">⭐</span>';
+      var hotn = q.hot === 'green' ? '★★★' : '★★★★★';
+      var hotcls = q.hot === 'green' ? 'green' : 'red';
+      var hottitle = q.hot === 'green' ? 'xmind 绿星（次重点）' : 'xmind 红星（重点）';
+      var hotspan = '<span class="hotstar ' + hotcls + '" title="' + hottitle + '">' + hotn + '</span>';
+      if (/<\/p>\s*$/.test(qhtml)) qhtml = qhtml.replace(/<\/p>\s*$/, ' ' + hotspan + '</p>');
+      else qhtml += hotspan;
     }
     html += '<div class="qtext">' + qhtml + '</div>';
 

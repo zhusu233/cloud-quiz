@@ -163,7 +163,12 @@
         (S.stars[q.id] ? '★' : '☆') + '</button>' +
       '</div>';
 
-    html += '<div class="qtext">' + fmt(q.q) + '</div>';
+    var qhtml = fmt(q.q);
+    if (q.hot) {
+      if (/<\/p>\s*$/.test(qhtml)) qhtml = qhtml.replace(/<\/p>\s*$/, ' <span class="hotstar" title="xmind 标星重点">⭐</span></p>');
+      else qhtml += '<span class="hotstar" title="xmind 标星重点">⭐</span>';
+    }
+    html += '<div class="qtext">' + qhtml + '</div>';
 
     if (isChoice) {
       html += '<div class="opts">';

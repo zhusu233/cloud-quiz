@@ -1,5 +1,6 @@
 // 云计算与虚拟化技术 期末刷题题库
 // 题型：choice 单选 | judge 判断 | short 简答 | analysis 分析 | design 实验设计
+// hot: true = 对应 xmind 总结里打星（star-red / star-green）的考点
 window.QUIZ_BANK = [
  {
   "id": "c01",
@@ -13,7 +14,8 @@ window.QUIZ_BANK = [
    "完全物理隔离"
   ],
   "answer": 3,
-  "explain": "NIST 的 5 个基本特征是：自助服务、广泛的网络访问、资源池化、快速弹性、计费服务。「完全物理隔离」不是它的特征。"
+  "explain": "NIST 的 5 个基本特征是：自助服务、广泛的网络访问、资源池化、快速弹性、计费服务。「完全物理隔离」不是它的特征。",
+  "hot": true
  },
  {
   "id": "c02",
@@ -27,7 +29,8 @@ window.QUIZ_BANK = [
    "私有云"
   ],
   "answer": 1,
-  "explain": "PaaS 把软件开发和运行环境（操作系统、中间件、运行时）作为服务提供，用户只管应用和数据；IaaS 提供虚拟机等基础设施；SaaS 提供现成应用。"
+  "explain": "PaaS 把软件开发和运行环境（操作系统、中间件、运行时）作为服务提供，用户只管应用和数据；IaaS 提供虚拟机等基础设施；SaaS 提供现成应用。",
+  "hot": true
  },
  {
   "id": "c03",
@@ -41,7 +44,8 @@ window.QUIZ_BANK = [
    "JVM"
   ],
   "answer": 1,
-  "explain": "裸金属架构：VMware ESX/ESXi、Citrix XenServer、Microsoft Hyper-V、华为 FusionCompute。VMware Workstation 属于寄居架构；Wine 是库虚拟化；JVM 是应用程序虚拟化。"
+  "explain": "裸金属架构：VMware ESX/ESXi、Citrix XenServer、Microsoft Hyper-V、华为 FusionCompute。VMware Workstation 属于寄居架构；Wine 是库虚拟化；JVM 是应用程序虚拟化。",
+  "hot": true
  },
  {
   "id": "c04",
@@ -55,7 +59,8 @@ window.QUIZ_BANK = [
    "Xen"
   ],
   "answer": 0,
-  "explain": "用户空间虚拟化（容器）：LXC、OpenVZ、Solaris Containers、FreeBSD jails、Docker。Wine 是库虚拟化；JVM 是应用程序虚拟化；Xen 是主机虚拟化。"
+  "explain": "用户空间虚拟化（容器）：LXC、OpenVZ、Solaris Containers、FreeBSD jails、Docker。Wine 是库虚拟化；JVM 是应用程序虚拟化；Xen 是主机虚拟化。",
+  "hot": true
  },
  {
   "id": "c05",
@@ -69,7 +74,8 @@ window.QUIZ_BANK = [
    "镜像与容器一一对应，不能复用"
   ],
   "answer": 1,
-  "explain": "镜像是只读模板（静态定义、分层）；容器是镜像运行时的实例，带一个可写容器层；一个镜像可以创建多个容器。"
+  "explain": "镜像是只读模板（静态定义、分层）；容器是镜像运行时的实例，带一个可写容器层；一个镜像可以创建多个容器。",
+  "hot": true
  },
  {
   "id": "c06",
@@ -83,7 +89,8 @@ window.QUIZ_BANK = [
    "Mount 命名空间"
   ],
   "answer": 2,
-  "explain": "6 种命名空间：PID（进程号）、Mount（挂载点）、IPC（进程间通信）、User（用户）、Network（网络）、UTS（主机名/域名）。"
+  "explain": "6 种命名空间：PID（进程号）、Mount（挂载点）、IPC（进程间通信）、User（用户）、Network（网络）、UTS（主机名/域名）。",
+  "hot": true
  },
  {
   "id": "c07",
@@ -111,7 +118,8 @@ window.QUIZ_BANK = [
    "TCP 与 UDP 分开"
   ],
   "answer": 1,
-  "explain": "解耦 = 数据平面（转发）与控制平面（决策）分离，通过开放的南向接口通信。"
+  "explain": "解耦 = 数据平面（转发）与控制平面（决策）分离，通过开放的南向接口通信。",
+  "hot": true
  },
  {
   "id": "c09",
@@ -125,7 +133,8 @@ window.QUIZ_BANK = [
    "发送给控制器"
   ],
   "answer": 2,
-  "explain": "无匹配时查 table-miss（priority=0）；没有 table-miss 表项则默认丢弃。只有 table-miss 的动作为 CONTROLLER 时才会把包上送控制器。"
+  "explain": "无匹配时查 table-miss（priority=0）；没有 table-miss 表项则默认丢弃。只有 table-miss 的动作为 CONTROLLER 时才会把包上送控制器。",
+  "hot": true
  },
  {
   "id": "c10",
@@ -139,7 +148,8 @@ window.QUIZ_BANK = [
    "广播"
   ],
   "answer": 0,
-  "explain": "在数据包到达之前预先下发流表 = 主动下发（Proactive）；由 Packet-in 触发、控制器临时下发 = 被动下发（Reactive）。"
+  "explain": "在数据包到达之前预先下发流表 = 主动下发（Proactive）；由 Packet-in 触发、控制器临时下发 = 被动下发（Reactive）。",
+  "hot": true
  },
  {
   "id": "c11",
@@ -153,7 +163,8 @@ window.QUIZ_BANK = [
    "IaaS、PaaS、SaaS、BaaS 4 种模式"
   ],
   "answer": 0,
-  "explain": "《指南》的云计算综合标准化体系框架 =「云基础、云资源、云服务、云安全」4 个部分。云基础标准主要包括术语、参考架构、指南等标准。"
+  "explain": "《指南》的云计算综合标准化体系框架 =「云基础、云资源、云服务、云安全」4 个部分。云基础标准主要包括术语、参考架构、指南等标准。",
+  "hot": true
  },
  {
   "id": "c12",
@@ -181,7 +192,8 @@ window.QUIZ_BANK = [
    "计算、存储、网络"
   ],
   "answer": 0,
-  "explain": "NIST 的 4 种部署模式：公有云、私有云、混合云、社区云；3 种服务模式：IaaS、PaaS、SaaS。"
+  "explain": "NIST 的 4 种部署模式：公有云、私有云、混合云、社区云；3 种服务模式：IaaS、PaaS、SaaS。",
+  "hot": true
  },
  {
   "id": "c14",
@@ -195,7 +207,8 @@ window.QUIZ_BANK = [
    "Docker Compose"
   ],
   "answer": 3,
-  "explain": "Docker 三大组件：Docker Client（客户端）、Docker Daemon（守护进程/Docker Engine）、Docker Registry（镜像仓库）。Docker Compose 是编排工具，不是组件。"
+  "explain": "Docker 三大组件：Docker Client（客户端）、Docker Daemon（守护进程/Docker Engine）、Docker Registry（镜像仓库）。Docker Compose 是编排工具，不是组件。",
+  "hot": true
  },
  {
   "id": "c15",
@@ -209,7 +222,8 @@ window.QUIZ_BANK = [
    "数据卷"
   ],
   "answer": 0,
-  "explain": "镜像是只读模板（静态定义、分层存储）；容器是镜像运行时的实例；仓库用来存放镜像。"
+  "explain": "镜像是只读模板（静态定义、分层存储）；容器是镜像运行时的实例；仓库用来存放镜像。",
+  "hot": true
  },
  {
   "id": "c16",
@@ -223,7 +237,8 @@ window.QUIZ_BANK = [
    "SELinux"
   ],
   "answer": 1,
-  "explain": "Namespace 负责隔离（6 种）；Cgroups 负责资源限制（子系统、层级树、控制组）；UnionFS 负责镜像分层。"
+  "explain": "Namespace 负责隔离（6 种）；Cgroups 负责资源限制（子系统、层级树、控制组）；UnionFS 负责镜像分层。",
+  "hot": true
  },
  {
   "id": "c17",
@@ -237,7 +252,8 @@ window.QUIZ_BANK = [
    "Barrier"
   ],
   "answer": 1,
-  "explain": "Packet-in 属于 Asynchronous（异步）消息，由交换机主动发出、单向、无需应答。Features、Flow-Mod、Barrier 都属于 Controller-to-Switch。"
+  "explain": "Packet-in 属于 Asynchronous（异步）消息，由交换机主动发出、单向、无需应答。Features、Flow-Mod、Barrier 都属于 Controller-to-Switch。",
+  "hot": true
  },
  {
   "id": "c18",
@@ -265,7 +281,8 @@ window.QUIZ_BANK = [
    "流表同步机制"
   ],
   "answer": 0,
-  "explain": "版本演进：v1.0 单流表 → v1.1 流水线（多级流表）、组表 → v1.2 多控制器、IPv6 → v1.3 计量表、IPv6 扩展 → v1.4 流表同步 → v1.5 出向流表。"
+  "explain": "版本演进：v1.0 单流表 → v1.1 流水线（多级流表）、组表 → v1.2 多控制器、IPv6 → v1.3 计量表、IPv6 扩展 → v1.4 流表同步 → v1.5 出向流表。",
+  "hot": true
  },
  {
   "id": "c20",
@@ -279,7 +296,8 @@ window.QUIZ_BANK = [
    "DELETE"
   ],
   "answer": 2,
-  "explain": "GET 获取、POST 创建、PUT 更新（整体）、PATCH 部分更新、DELETE 删除、HEAD 取头部信息。"
+  "explain": "GET 获取、POST 创建、PUT 更新（整体）、PATCH 部分更新、DELETE 删除、HEAD 取头部信息。",
+  "hot": true
  },
  {
   "id": "c21",
@@ -293,7 +311,8 @@ window.QUIZ_BANK = [
    "KVM 属于应用程序虚拟化"
   ],
   "answer": 1,
-  "explain": "KVM 是集成到 Linux 内核的 Hypervisor（Linux 的内核模块），需要 Intel VT / AMD-V；课件把 KVM 归为混合虚拟化架构，代表产品为 RedHat KVM。"
+  "explain": "KVM 是集成到 Linux 内核的 Hypervisor（Linux 的内核模块），需要 Intel VT / AMD-V；课件把 KVM 归为混合虚拟化架构，代表产品为 RedHat KVM。",
+  "hot": true
  },
  {
   "id": "c22",
@@ -321,7 +340,8 @@ window.QUIZ_BANK = [
    "OSPF"
   ],
   "answer": 1,
-  "explain": "控制器周期性发带 LLDP 的 Packet-out，邻居交换机收到后 Packet-in 上报，控制器解析得到链路。LLDP = Link Layer Discovery Protocol（IEEE 802.1AB）。"
+  "explain": "控制器周期性发带 LLDP 的 Packet-out，邻居交换机收到后 Packet-in 上报，控制器解析得到链路。LLDP = Link Layer Discovery Protocol（IEEE 802.1AB）。",
+  "hot": true
  },
  {
   "id": "c24",
@@ -335,7 +355,8 @@ window.QUIZ_BANK = [
    "数据层和网络层"
   ],
   "answer": 0,
-  "explain": "云基础架构 = 硬件层（计算、存储、网络）+ 虚拟化层 + 云层；虚拟化层屏蔽硬件差异、提供标准化可伸缩的资源池，云层负责调配与自动化管理。"
+  "explain": "云基础架构 = 硬件层（计算、存储、网络）+ 虚拟化层 + 云层；虚拟化层屏蔽硬件差异、提供标准化可伸缩的资源池，云层负责调配与自动化管理。",
+  "hot": true
  },
  {
   "id": "j01",
@@ -347,7 +368,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "NIST 的 4 种部署模式：公有云、私有云、混合云、社区云。"
+  "explain": "NIST 的 4 种部署模式：公有云、私有云、混合云、社区云。",
+  "hot": true
  },
  {
   "id": "j02",
@@ -359,7 +381,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确，《指南》的体系框架就是这 4 部分。"
+  "explain": "正确，《指南》的体系框架就是这 4 部分。",
+  "hot": true
  },
  {
   "id": "j03",
@@ -383,7 +406,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误。KVM 是混合虚拟化架构（Linux 内核集成）；裸金属代表是 ESX、XenServer、Hyper-V；寄居代表是 VMware Workstation。"
+  "explain": "错误。KVM 是混合虚拟化架构（Linux 内核集成）；裸金属代表是 ESX、XenServer、Hyper-V；寄居代表是 VMware Workstation。",
+  "hot": true
  },
  {
   "id": "j05",
@@ -395,7 +419,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。容器共享宿主机内核，没有开机启动流程，启动秒级。"
+  "explain": "正确。容器共享宿主机内核，没有开机启动流程，启动秒级。",
+  "hot": true
  },
  {
   "id": "j06",
@@ -407,7 +432,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误，说反了：Namespace 负责隔离（资源视图），Cgroups 负责资源限制（CPU、内存等）。"
+  "explain": "错误，说反了：Namespace 负责隔离（资源视图），Cgroups 负责资源限制（CPU、内存等）。",
+  "hot": true
  },
  {
   "id": "j07",
@@ -419,7 +445,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。Asynchronous 消息由交换机主动发出、单向、无需应答：Packet-in、Flow-Removed、Port-Status、Error。"
+  "explain": "正确。Asynchronous 消息由交换机主动发出、单向、无需应答：Packet-in、Flow-Removed、Port-Status、Error。",
+  "hot": true
  },
  {
   "id": "j08",
@@ -431,7 +458,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。OpenFlow 1.1 把单流表改为多级流表（流水线）。"
+  "explain": "正确。OpenFlow 1.1 把单流表改为多级流表（流水线）。",
+  "hot": true
  },
  {
   "id": "j09",
@@ -479,7 +507,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j13",
@@ -491,7 +520,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误。VMware Workstation 属于寄居架构（Hosted）；裸金属代表是 ESX/ESXi、XenServer、Hyper-V。"
+  "explain": "错误。VMware Workstation 属于寄居架构（Hosted）；裸金属代表是 ESX/ESXi、XenServer、Hyper-V。",
+  "hot": true
  },
  {
   "id": "j14",
@@ -503,7 +533,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误。需要修改客户 OS 的是半虚拟化；全虚拟化客户 OS 无需修改，由 Hypervisor 转换敏感指令。"
+  "explain": "错误。需要修改客户 OS 的是半虚拟化；全虚拟化客户 OS 无需修改，由 Hypervisor 转换敏感指令。",
+  "hot": true
  },
  {
   "id": "j15",
@@ -515,7 +546,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。镜像只读、可复用；每个容器有自己的可写容器层（写时复制）。"
+  "explain": "正确。镜像只读、可复用；每个容器有自己的可写容器层（写时复制）。",
+  "hot": true
  },
  {
   "id": "j16",
@@ -527,7 +559,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误。真正干活的是 Docker Daemon（dockerd）；Client 只把 docker 命令翻译成 REST 请求发给 Daemon。"
+  "explain": "错误。真正干活的是 Docker Daemon（dockerd）；Client 只把 docker 命令翻译成 REST 请求发给 Daemon。",
+  "hot": true
  },
  {
   "id": "j17",
@@ -539,7 +572,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。registry:2 就是官方的镜像仓库镜像。"
+  "explain": "正确。registry:2 就是官方的镜像仓库镜像。",
+  "hot": true
  },
  {
   "id": "j18",
@@ -551,7 +585,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。--volumes 参数会一并删除命名卷（注意数据会丢）。"
+  "explain": "正确。--volumes 参数会一并删除命名卷（注意数据会丢）。",
+  "hot": true
  },
  {
   "id": "j19",
@@ -563,7 +598,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确：version 版本号、type 消息类型、length 长度、xid 事务 ID。"
+  "explain": "正确：version 版本号、type 消息类型、length 长度、xid 事务 ID。",
+  "hot": true
  },
  {
   "id": "j20",
@@ -575,7 +611,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误，说反了：北向接口（NBI）面向应用平面；南向接口（CDPI，如 OpenFlow）面向交换机/数据平面。"
+  "explain": "错误，说反了：北向接口（NBI）面向应用平面；南向接口（CDPI，如 OpenFlow）面向交换机/数据平面。",
+  "hot": true
  },
  {
   "id": "j21",
@@ -587,7 +624,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。Send-Packet 对应 Packet-out，是控制器让交换机从指定端口发出数据包。"
+  "explain": "正确。Send-Packet 对应 Packet-out，是控制器让交换机从指定端口发出数据包。",
+  "hot": true
  },
  {
   "id": "j22",
@@ -599,7 +637,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误。要看该表的 table-miss 表项：动作为 CONTROLLER 才送控制器；为 GOTO-TABLE 则跳到后续表；无 table-miss 或 drop 则丢弃。"
+  "explain": "错误。要看该表的 table-miss 表项：动作为 CONTROLLER 才送控制器；为 GOTO-TABLE 则跳到后续表；无 table-miss 或 drop 则丢弃。",
+  "hot": true
  },
  {
   "id": "j23",
@@ -611,7 +650,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。GET 获取、POST 创建、PUT 更新、PATCH 部分更新、DELETE 删除。"
+  "explain": "正确。GET 获取、POST 创建、PUT 更新、PATCH 部分更新、DELETE 删除。",
+  "hot": true
  },
  {
   "id": "j24",
@@ -631,7 +671,8 @@ window.QUIZ_BANK = [
   "tag": "考点1 · 云服务模式",
   "q": "简述 IaaS、PaaS、SaaS 三种云服务模式的含义，各举一个实例，并说明三种模式下服务商与用户的责任边界。",
   "answer": "**IaaS（基础设施即服务）**：把服务器、存储、网络等基础设施资源（经虚拟化）作为服务提供；用户可部署任意软件（含操作系统和应用），不管理底层基础设施，但能控制操作系统的选择、存储空间、部署的应用和少量网络组件。例：阿里云 ECS、AWS EC2、OpenStack。\n**PaaS（平台即服务）**：把软件开发和运行的环境（操作系统、中间件、数据库、运行时）作为服务提供；用户只管应用和数据。例：Google App Engine、阿里云 SAE、Heroku。\n**SaaS（软件即服务）**：把应用软件作为服务提供，用户通过浏览器/客户端直接使用，无需安装维护。例：Gmail、Office 365、钉钉、Salesforce。\n**责任边界**：IaaS 服务商负责到虚拟化层（硬件 + 虚拟化），用户负责 OS、中间件、运行时、应用、数据；PaaS 服务商负责 OS、运行时、中间件，用户只管应用和数据；SaaS 服务商负责整个应用，用户只管使用。\n**层次关系**：IaaS 在最底层，PaaS 在中间，SaaS 在顶层；SaaS 可基于 PaaS 开发、部署在 IaaS 上。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s02",
@@ -639,7 +680,8 @@ window.QUIZ_BANK = [
   "tag": "考点3 · 虚拟化架构",
   "q": "虚拟化架构分为寄居架构、裸金属架构和混合虚拟化架构。请分别说明三者的含义、优缺点，并各举一个典型产品；另外简述全虚拟化与半虚拟化的区别。",
   "answer": "**寄居架构（Hosted）**：在操作系统之上安装、运行虚拟化程序，依赖主机操作系统管理硬件。优点：硬件兼容性好、对物理硬件要求低；缺点：虚拟化层不能直接操作硬件、性能损耗大。例：VMware Workstation、Virtual PC。\n**裸金属架构（Bare Metal）**：直接在硬件上安装虚拟化软件，再在其上装操作系统和应用。优点：不依赖特定 OS、性能好、可靠性高；缺点：硬件兼容性差、对物理硬件要求高。例：VMware ESX Server、Citrix XenServer、Microsoft Hyper-V、华为 FusionCompute。\n**混合虚拟化架构**：操作系统内核与虚拟化层整合、共同作用于硬件。优点：兼容 Linux 特性、可同步 Linux 补丁、虚拟机性能好；缺点：需要 CPU 支持虚拟化扩展。例：RedHat KVM。\n**全虚拟化**：客户操作系统无需修改，由 Hypervisor 转换敏感指令（例 VMware Workstation、ESX 早期版本）。\n**半虚拟化**：修改客户操作系统、加入虚拟化指令，直接通过 Hypervisor 调用硬件，减少转换开销（例 Xen PV、Hyper-V）。\n（另：硬件辅助虚拟化 = CPU 新增指令集和运行模式，如 Intel VT、AMD-V。）",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s03",
@@ -647,7 +689,8 @@ window.QUIZ_BANK = [
   "tag": "考点5 · Docker",
   "q": "简述 Docker 三大组件（Docker Client、Docker Daemon、Docker Registry）的作用；说明镜像、容器、仓库的关系；并说明 Docker 利用 Namespace、Cgroups、UnionFS 实现容器虚拟化的原理。",
   "answer": "**Docker Client（客户端）**：接收用户 docker 命令，把命令翻译成 REST 请求发给守护进程，本身不「干活」；可与 Daemon 不在同一台机器（-H tcp://…）。\n**Docker Daemon（dockerd，守护进程 / Docker Engine）**：真正干活——拉取镜像、创建容器、管理网络与存储，常驻后台。\n**Docker Registry（镜像仓库）**：集中存放和分发镜像；默认 Docker Hub，可自建（registry:2，端口 5000）。\n**关系**：镜像是只读模板（静态定义、由多层叠加）；容器是镜像运行时的实例（在镜像上加一个可写容器层，写时复制）；一个镜像可创建多个容器；仓库用来存放镜像（仓库名:标签）。\n**Namespace**：6 种（PID、Mount、IPC、User、Network、UTS），为进程提供独立的资源视图，实现隔离。\n**Cgroups**：子系统、层级树、控制组三要素，限制和记账进程组的 CPU、内存等资源。\n**UnionFS**：联合文件系统，镜像分层叠加（只读层），容器层可写，写时复制（COW）。\n三者结合 → 轻量级、启动秒级、共享宿主机内核的容器虚拟化。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s04",
@@ -655,7 +698,8 @@ window.QUIZ_BANK = [
   "tag": "考点15 · SDN 核心思想",
   "q": "简述 SDN 的三个核心思想（解耦、抽象、可编程）及其含义。",
   "answer": "**解耦（Decoupling）**：数据平面与控制平面分离。控制平面负责上层的控制决策，数据平面负责数据交换转发，双方遵循开放的南向接口（如 OpenFlow）通信。好处：实现网络逻辑集中控制、体系结构与技术独立演进。挑战：单一控制器瓶颈、多控制器状态一致性、响应延迟。\n**抽象（Abstraction）**：网络功能的抽象。转发抽象——数据平面抽象成通用转发模型（如 OpenFlow Switch），转发行为与硬件无关；分布状态抽象——控制层把设备的分布状态抽象成全局网络视图；配置抽象——用网络编程语言描述网络行为，再映射为物理配置；Overlay 架构实现了对基础网络设施的抽象。\n**可编程（Programmable）**：基于整个网络（而不是单个设备）的可编程。通过北向接口（REST API）和南向接口（OpenFlow），用软件定义网络行为、灵活控制转发策略。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s05",
@@ -663,7 +707,8 @@ window.QUIZ_BANK = [
   "tag": "考点14 · OpenFlow 消息",
   "q": "OpenFlow 消息分为哪三大类？每类各写出 3 个主要消息，并简要说明其作用。",
   "answer": "**Controller-to-Switch（控制器发起）**：Features（获取交换机特性：dpid、n_tables 等）；Configuration（查询/设置配置）；Modify-State（修改流表/组表/端口状态，如 Flow-Mod）；Read-State（读统计信息）；Send-Packet（Packet-out，让交换机从指定端口发包）；Barrier（确认前面的消息已处理）。\n**Asynchronous（异步，交换机主动、单向、无需应答）**：Packet-in（交换机收到无匹配的包或 table-miss 为 CONTROLLER 时把包/包头上报控制器）；Flow-Removed（流表项被删除时通知）；Port-Status（端口状态变化）；Error（错误通知）。\n**Symmetric（对称，双方均可主动发起）**：Hello（建立连接、协商版本）；Echo（回显，测延迟/保持连接）；Vendor（厂商自定义）。\n（加分）消息格式：OpenFlow Header（version、type、length、xid）＋ 消息体；版本演进：v1.0 单流表 → v1.1 多级流表、组表 → v1.3 计量表 → v1.4 流表同步 → v1.5 出向流表。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s06",
@@ -671,7 +716,8 @@ window.QUIZ_BANK = [
   "tag": "考点12 · 流表下发",
   "q": "简述 SDN 控制器「主动下发」与「被动下发」流表的区别，并各举一个实验中的例子。",
   "answer": "**主动（Proactive）**：在数据包到达 OpenFlow 交换机之前预先下发流表（静态配置）。优点：没有首包延迟、控制器压力小；缺点：需要预先知道流量策略，难以应对未知流。\n实验例：Floodlight 用 staticflowentrypusher REST 接口提前下发 in_port=100 actions=output=flood 的流表（ovs-ofctl dump-flows 可以看到）。\n**被动（Reactive）**：交换机收到数据包、没有匹配的流表项时，通过 Packet-in 把包上送控制器；控制器计算决策后下发 Flow-Mod（流表）或 Packet-out，随后数据包被转发，后续同流直接命中。\n实验例：OVS 接到 Floodlight 后默认 table-miss 是 priority=0 actions=CONTROLLER:65535，第一个 ping 包被上送控制器。\n（特点：被动按需、灵活，但有首包延迟、控制器压力大。）",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s07",
@@ -679,7 +725,8 @@ window.QUIZ_BANK = [
   "tag": "考点13 · LLDP 拓扑发现",
   "q": "简述 SDN 控制器如何利用 LLDP 完成拓扑发现（直连链路发现）的过程。",
   "answer": "SDN 中链路发现由控制器统一完成（传统网络由各网元自己做）。直连链路用 LLDP，非直连链路用广播。\n1. 控制器周期性地向每台交换机的每个端口发送「带有 LLDP 数据包的 Packet-out 消息」；\n2. 交换机把 LLDP 报文从指定端口转发出去，传到邻居交换机；\n3. 邻居交换机收到 LLDP（匹配到 LLDP 规则），通过 Packet-in 消息上报控制器（带 dpid、入端口）；\n4. 控制器解析 LLDP 载荷里的源交换机/源端口信息，与收到该包的交换机/端口配对，得到一条链路（link）；\n5. 控制器周期性重复，维护全局拓扑视图。网络规模较大时收敛较慢。\nLLDP = Link Layer Discovery Protocol（链路层发现协议，IEEE 802.1AB）；Floodlight 的 Link Discovery Manager 使用 LLDP；Mininet 中 --observe-links 会自动下发 LLDP。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s08",
@@ -687,7 +734,8 @@ window.QUIZ_BANK = [
   "tag": "考点11 · 流表匹配",
   "q": "简述 OpenFlow 交换机收到数据包后的流表匹配过程（单流表 / 无匹配时的处理）。",
   "answer": "OpenFlow 把转发抽象成「匹配（Match）—动作（Action）」：收到数据包后，从 table 0 开始按优先级从高到低逐条匹配流表项。\n**匹配成功**：更新该流表项的计数器，执行它对应的动作/指令集（output、drop、修改包头、送控制器 CONTROLLER、goto-table 等）。\n**匹配失败**：查该表的 table-miss 表项（priority=0、匹配所有）：常见动作是 CONTROLLER（上送控制器，Packet-in）、NORMAL、GOTO-TABLE、DROP；若没有 table-miss 表项，默认丢弃。\n**上送控制器后**：控制器发 Flow-Mod 修改流表，或用 Packet-out 把包发回，后续同流直接命中。\nOpenFlow 1.0 流表项三部分：包头域（12 元组：入端口、源/目的 MAC、以太类型、VLAN、源/目的 IP、IP 协议、ToS、TCP/UDP 源/目的端口）、计数器、动作表。\n实验现象：priority=1,in_port=100 actions=mod_nw_src:9.181.137.1,normal → ns1 的 tcpdump 抓到源 IP 变成 9.181.137.1 的 ICMP。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s09",
@@ -695,7 +743,8 @@ window.QUIZ_BANK = [
   "tag": "考点16 · 多级流表",
   "q": "简述 OpenFlow 多级流表的匹配过程（流水线）及流表项的组成。",
   "answer": "OpenFlow 1.1 起由单流表改为多级流表（流水线 pipeline）：数据包从 table 0 开始，可依次经过多张表。\n**流表项组成**：匹配域 + 优先级 + 计数器 + 指令集 + 计时器 + Cookie（1.3 起还有 Flags）。\n**匹配**：每张表按优先级从高到低匹配；命中后执行该表项的指令集：Apply-Actions（立即执行动作）、Write-Actions（写入动作集）、Write-Metadata、Goto-Table（跳到指定表继续匹配）、Clear-Actions、Meter 等。\n**未命中**：查该表的 table-miss 表项（priority=0，匹配所有）：可以 Goto-Table、送控制器（CONTROLLER）或丢弃。\n**典型分工**：table 0 按入端口/MAC 匹配 → table 1 处理 VLAN → 后续表处理 IP、端口等。\n配套还有组表（Group Table：组播、负载均衡、容灾）和计量表（Meter Table：QoS 限速）。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s10",
@@ -719,7 +768,8 @@ window.QUIZ_BANK = [
   "tag": "考点20 · REST",
   "q": "说明 RESTful 规范中 HTTP 方法的作用，并写出 REST 的约束条件。",
   "answer": "**HTTP 方法**：GET 获取资源；POST 创建资源；PUT 更新资源（整体）；PATCH 更新资源的部分属性；DELETE 删除资源；HEAD 获取资源的头部信息。\n**REST** = Representational State Transfer（表述性状态转移），Roy Thomas Fielding 2000 年博士论文提出；RESTful 是满足 REST 约束的架构风格；REST API 是遵循 RESTful 设计的 API。\n**约束条件**：客户-服务器（Client-Server）、无状态（Stateless）、缓存（Cache）、统一接口（Uniform Interface，核心）、分层系统（Layered System）、按需代码（Code-On-Demand，可选）。\n**设计要点**：用「HTTP 动词 + URI」表示对资源的操作，如 DELETE /students/10（而不是 /student/delete?id=10）。\n**Floodlight 实例**：GET /wm/core/controller/switches/json 查交换机；POST /wm/staticflowentrypusher/json 下发流表；POST /wm/firewall/rules/json 添加防火墙规则。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s13",
@@ -727,7 +777,8 @@ window.QUIZ_BANK = [
   "tag": "考点1 · 云计算定义",
   "q": "写出 NIST 对云计算的定义，并列出其 5 个基本特征、3 种服务模式和 4 种部署模式。",
   "answer": "**NIST 定义**：云计算是一种能够通过网络以便利的、按需付费的方式获取计算资源（包括网络、服务器、存储、应用和服务等）并提高其可用性的模式。这些资源来自一个共享的、可配置的资源池，并能够以最省力和无人干预的方式获取和释放。\n**5 个基本特征**：自助服务、广泛的网络访问、资源池化、快速弹性、计费服务。\n**3 种服务模式**：IaaS、PaaS、SaaS。\n**4 种部署模式**：公有云、私有云、混合云、社区云。\n（补充：云计算是继 20 世纪 80 年代大型机到客户端-服务器之后的又一次巨变，是分布式计算、并行计算、效用计算、网络存储、虚拟化、负载均衡、热备份冗余等技术发展融合的产物。）",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s14",
@@ -743,7 +794,8 @@ window.QUIZ_BANK = [
   "tag": "考点2 · 虚拟化分类",
   "q": "汇总虚拟化的技术分类（主机虚拟化、容器虚拟化、库虚拟化、应用虚拟化）并各举一例。",
   "answer": "**主机虚拟化**：完全虚拟化（VMware Workstation、KVM、Xen HVM）、半虚拟化（Xen PV、UML）、模拟（QEMU）。\n**用户空间虚拟化（容器虚拟化）**：不需要硬件支持、不模拟硬件、共用宿主机内核、启动时间秒级。LXC（namespace + cgroups）、OpenVZ、Solaris Containers、FreeBSD jails、Docker。\n**库虚拟化**：Wine、Cygwin。\n**应用程序虚拟化**：JVM（Java 虚拟机）、PVM（Python 虚拟机）。\n**其他分类**：按硬件资源调用方式——全虚拟化、半虚拟化、硬件辅助虚拟化（Intel VT、AMD-V）；按实现层次——硬件虚拟化、操作系统虚拟化、应用程序虚拟化；按应用领域——服务器、存储、应用、平台、桌面、网络虚拟化。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s16",
@@ -751,7 +803,8 @@ window.QUIZ_BANK = [
   "tag": "考点7 · 云标准与云基础架构",
   "q": "写出我国云计算综合标准化体系框架的四个组成部分及各自主要内容，并说明「云基础架构」的层次。",
   "answer": "**《云计算综合标准化体系建设指南》**（工信部 2015）体系框架 = 云基础、云资源、云服务、云安全 4 个部分：\n① 云基础标准：统一云计算及相关概念，为其他标准提供支撑。主要包括云计算术语、参考架构、指南等标准。\n② 云资源标准：规范和引导关键软硬件产品研发以及计算、存储等资源的管理和使用。主要包括关键技术、资源管理、资源运维等标准。\n③ 云服务标准：规范云服务设计、部署、交付、运营和采购及云平台间数据迁移。主要包括服务采购、服务质量、服务计量和计费、服务能力评价等。\n④ 云安全标准：指导云计算环境下的网络安全、系统安全、服务安全和信息安全。主要包括安全管理、服务安全、安全技术和产品、安全基础等。\n**云基础架构**：在传统 IT 部署架构的硬件层（计算、存储、网络）基础上增加虚拟化层和云层。虚拟化层屏蔽硬件差异，提供标准化、可伸缩的虚拟化资源池；云层做资源调配和自动化管理。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s17",
@@ -775,7 +828,8 @@ window.QUIZ_BANK = [
   "tag": "考点2 · OVS",
   "q": "简述 Open vSwitch 的组成、数据包处理流程与常用命令。",
   "answer": "**三个重要组件**：ovsdb-server（数据库服务，存储网桥、端口等配置）；ovs-vswitchd（核心，管理流表、提供 OpenFlow 接口）；Forwarding Path（内核 datapath，缓存流表并负责转发）。\n**数据包处理流程**：datapath 内核模块收到包 → 送用户空间 → 第一条流的数据包发往控制器 → ovs-vswitchd 在 OpenFlow 流表中匹配 → 设置 datapath flow → 把 actions 返回 datapath → 转发。\n**常用命令**：ovs-vsctl（网桥、端口配置）、ovs-ofctl（流表）、ovs-appctl（管理 ovs-vswitchd/日志、fdb/show、ofproto/trace、dpctl/show）、ovs-dpctl（内核 datapath，旧命令）、ovsdb-tool、ovs-pki。\n**特性**：支持 OpenFlow 与 OVSDB 集中控制、VLAN 802.1Q、隧道 vxlan/gre、Port bonding/LACP、NetFlow/IPFIX/sFlow 等。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s20",
@@ -783,7 +837,8 @@ window.QUIZ_BANK = [
   "tag": "考点16 · OpenFlow 端口/组表/计量表",
   "q": "简述 OpenFlow 交换机的端口类型、组表和计量表。",
   "answer": "**端口类型**：物理端口；逻辑端口（对物理端口的虚拟化，数据包需要 tunnel_id）；保留端口（ALL、CONTROLLER、TABLE、IN_PORT、ANY、LOCAL、NORMAL、FLOOD）。\n保留端口含义：ALL 转发给所有出端口（除入端口）；CONTROLLER 送控制器；TABLE 对 packet-out 执行流表操作；LOCAL 送本地网络栈；IN_PORT 从入端口发出；NORMAL 用交换机传统转发机制；FLOOD 按最小生成树洪泛。\n**组表（Group Table）**：组表号、组表类型、计数器、动作桶；类型 all / indirect（必须支持）、select / fast failover（可选）；用于组播、负载均衡、容灾备份、聚合。\n**计量表（Meter Table）**：计量表号、计量带（Meter Bands）、计数器；实现 QoS（限速、DiffServ 等）。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "a01",
@@ -791,7 +846,8 @@ window.QUIZ_BANK = [
   "tag": "考点11、12、16 · 综合",
   "q": "某 SDN 实验拓扑中，OpenFlow 交换机 ovs-switch 连接到 Floodlight 控制器（192.168.17.41:6653），并设置 fail-mode=secure，交换机启动后初始只有一条流表：\n\n```\npriority=0 actions=CONTROLLER:65535\n```\n\n主机 ns0 接在 ofport 100，ns1 接在 ofport 101。请回答：\n（1）主机 ns0 第一次 ping ns1 时，交换机收到首包后如何处理？控制器接着做什么？请按顺序写出流程。\n（2）若事先用 Floodlight REST API（staticflowentrypusher）提前下发了「priority=32768, in_port=100, actions=output=flood」的流表，首包的处理有何不同？这种方式叫什么？\n（3）写出用 ovs-ofctl 查看交换机流表、用 ofproto/trace 追踪一个「从 ofport 100 进入、目的 MAC 为 p1」的报文的关键命令；并说明 trace 输出中的「Datapath actions」表示什么。",
   "answer": "**（1）首包处理流程（4 分）**\n① ns0 发出的 ICMP 帧从 ovs-switch 的 ofport 100 进入交换机；\n② 交换机从 table 0 开始按优先级从高到低匹配流表，没有匹配项，命中唯一的 table-miss 流表项（priority=0，actions=CONTROLLER:65535）；\n③ 交换机通过 Packet-in 消息把该数据包（或包头 + 缓冲号）上送 Floodlight 控制器；\n④ 控制器根据拓扑/转发策略计算，下发 Flow-Mod（流表），必要时再用 Packet-out 把包发回；\n⑤ 交换机安装流表后转发该数据包；后续属于同一条流的数据包直接命中流表转发，不再上送控制器。\n\n**（2）有预先下发的流表时（3 分）**\n首包进入后，直接命中优先级更高的 priority=32768、in_port=100 的流表项（不必匹配 priority=0 的 table-miss），按 actions=output=flood 泛洪到其他端口，不会产生 Packet-in，也不需控制器介入。\n这种方式叫**主动下发（Proactive）**。优点：没有首包延迟、控制器压力小；缺点：必须预先知道流量策略。\n\n**（3）命令与含义（3 分）**\n```\novs-ofctl -O OpenFlow13 dump-flows ovs-switch\novs-appctl ofproto/trace ovs-switch \"in_port=100,dl_src=<p0的MAC>,dl_dst=<p1的MAC>\" -generate\n```\n「Datapath actions」表示数据平面最终对该报文执行的动作（输出到哪些端口、push_vlan/pop_vlan、drop 等），即这个报文最终被如何处理。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "a02",
@@ -799,7 +855,8 @@ window.QUIZ_BANK = [
   "tag": "考点11 · 流表动作分析",
   "q": "在实验四中，ovs-switch 上执行：\n\n```\novs-ofctl add-flow ovs-switch \"priority=1,idle_timeout=0,in_port=100,actions=mod_nw_src:9.181.137.1,normal\"\n```\n\nns0（p0，192.168.2.100）执行 ping 192.168.2.101，同时在 ns1 上 tcpdump。\n（1）tcpdump 抓到的 ICMP 源地址是什么？为什么 ping 显示 100% 丢包？\n（2）如果删掉上面这条、改为 priority=2,idle_timeout=0,dl_type=0x0800,nw_proto=1,actions=output:102，ns2 上 tcpdump 会看到什么？ping 能通吗？\n（3）这两条流表分别体现了 SDN 数据平面的什么能力？",
   "answer": "**（1）** ns1 的 tcpdump 抓到 `9.181.137.1 > 192.168.2.101: ICMP echo request`（源 IP 被 OVS 改写）。回包要发给 9.181.137.1，这不是 ns0 的地址，ns0 收不到，所以 ping 显示 100% 丢包。\n**（2）** 删掉原规则后，所有 IPv4 的 ICMP 报文被从 ofport 102（p2）输出。ns2 的 tcpdump 会抓到 `192.168.2.100 > 192.168.2.101` 的 ICMP echo request（源地址没有改写）；ping 仍然 100% 丢包（包被转到 p2，.101 收不到）。\n**（3）** 第一条体现 SDN 数据平面可以**修改包头字段**（mod_nw_src 改写源 IP）；第二条体现可以**重新指定转发端口**（output:102 重定向）。说明转发行为是由流表定义的，是可编程的。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "a03",
@@ -823,7 +880,8 @@ window.QUIZ_BANK = [
   "tag": "考点5 · Dockerfile",
   "q": "用 Dockerfile 基于 Ubuntu 构建一个运行 Nginx 的镜像：写出 Dockerfile、构建命令、运行与验证命令，并说明修改 index.html 后重新构建会发生什么。",
   "answer": "**Dockerfile**（放在构建上下文目录，如 ~/nginx-build，含 index.html）：\n```\nFROM ubuntu:22.04\nRUN apt-get update && \\\n    apt-get install -y nginx && \\\n    apt-get clean && \\\n    rm -rf /var/lib/apt/lists/*\nCOPY index.html /var/www/html/index.html\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\n```\n**构建**：\n```\ndocker build -t my-ubuntu-nginx:1.0 .\n```\n**运行与验证**：\n```\ndocker run -d --rm -p 8080:80 --name nginx-demo my-ubuntu-nginx:1.0\ncurl http://localhost:8080        # 应输出 index.html 的内容\ndocker stop nginx-demo\n```\n**要点**：FROM 指定基础镜像；RUN 安装 nginx 并清理缓存（减小镜像）；COPY 复制网页；EXPOSE 80 声明端口；CMD 用 daemon off 让 nginx 在前台运行（容器才不会立刻退出）。\n修改 index.html 后重新 build：COPY 指令的上下文变了，该层缓存失效、重新构建，其后的层也重新构建（镜像分层缓存机制）。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "e03",
@@ -831,7 +889,8 @@ window.QUIZ_BANK = [
   "tag": "考点5 · Docker Compose",
   "q": "用 Docker Compose 部署 WordPress（一个 db 服务 + 一个 wordpress 服务）：写出 compose.yaml 的要点，以及启动、访问、停止的命令。",
   "answer": "**compose.yaml**（保存在项目目录）：\n```yaml\nservices:\n  db:\n    image: mariadb:10.6.4-focal\n    command: '--default-authentication-plugin=mysql_native_password'\n    volumes:\n      - db_data:/var/lib/mysql\n    restart: always\n    environment:\n      MYSQL_ROOT_PASSWORD: somewordpress\n      MYSQL_DATABASE: wordpress\n      MYSQL_USER: wordpress\n      MYSQL_PASSWORD: wordpress\n  wordpress:\n    image: wordpress:latest\n    volumes:\n      - wp_data:/var/www/html\n    ports:\n      - \"80:80\"\n    restart: always\n    environment:\n      WORDPRESS_DB_HOST: db:3306\n      WORDPRESS_DB_USER: wordpress\n      WORDPRESS_DB_PASSWORD: wordpress\n      WORDPRESS_DB_NAME: wordpress\nvolumes:\n  db_data:\n  wp_data:\n```\n**命令**：\n```\ndocker compose up -d      # 后台启动\ndocker compose ps         # 查看\n# 浏览器打开 http://localhost\ndocker compose down --volumes   # 停止并清理（--volumes 会删卷）\n```\n**要点**：services 下定义 db 与 wordpress 两个服务；顶层 volumes 声明命名卷 db_data / wp_data；wordpress 用环境变量连 db（主机名就是服务名 db:3306）；端口映射 80:80；restart: always。\n（Compose 会创建默认网络，同一网络内服务名可直接解析为容器 IP。）",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "e04",
@@ -839,7 +898,8 @@ window.QUIZ_BANK = [
   "tag": "考点5 · 私有仓库",
   "q": "设计实验：用 Docker 自建一个私有镜像仓库，把本地 httpd 镜像打标签后推送上去，再从仓库拉取。写出完整步骤和命令。",
   "answer": "**步骤**：\n1. 启动 registry 容器（默认监听 5000）：\n```\ndocker run -d -p 5000:5000 --name my-registry registry:2\n```\n2. 给本地镜像打标签（仓库名:端口/仓库路径:标签）：\n```\ndocker tag httpd:latest localhost:5000/my-httpd:v1\n```\n3. 推送到自建仓库：\n```\ndocker push localhost:5000/my-httpd:v1\n```\n4. 查看仓库目录（确认已推送）：\n```\ncurl http://localhost:5000/v2/_catalog\n```\n5. 从自建仓库拉取：先把本地同名镜像删掉（docker rmi localhost:5000/my-httpd:v1），再\n```\ndocker pull localhost:5000/my-httpd:v1\n```\n6. 若用 HTTP 访问非 localhost 的仓库，要在 /etc/docker/daemon.json 配置 \"insecure-registries\": [\"主机IP:5000\"]，然后 systemctl restart docker。\n注意：-v 把仓库数据挂到宿主机卷，避免容器销毁后数据丢失。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "e05",
@@ -847,7 +907,8 @@ window.QUIZ_BANK = [
   "tag": "考点11 · 流表编程",
   "q": "在实验四的 OVS 拓扑中（ovs-switch：p0→ofport 100、p1→101、p2→102），设计流表完成：\n（1）屏蔽所有以太网广播与 STP 协议的广播包；\n（2）把从 p0 进来的数据包源 IP 改为 9.181.137.1；\n（3）把所有 ICMP 报文重定向到 p2 端口。\n写出对应的 ovs-ofctl 命令，并说明如何验证。",
   "answer": "**（1）屏蔽广播与 STP**：\n```\novs-ofctl add-flow ovs-switch \"table=0,dl_src=01:00:00:00:00:00/01:00:00:00:00:00,actions=drop\"\novs-ofctl add-flow ovs-switch \"table=0,dl_dst=01:80:c2:00:00:00/ff:ff:ff:ff:ff:f0,actions=drop\"\n```\n（第一条：源 MAC 组播位为 1，匹配广播；第二条：STP 的保留组播地址。）\n**（2）改源 IP**：\n```\novs-ofctl add-flow ovs-switch \"priority=1,idle_timeout=0,in_port=100,actions=mod_nw_src:9.181.137.1,normal\"\n```\n**（3）重定向 ICMP 到 p2**：\n```\novs-ofctl add-flow ovs-switch \"priority=2,idle_timeout=0,dl_type=0x0800,nw_proto=1,actions=output:102\"\n```\n**验证**：`ovs-ofctl dump-flows ovs-switch` 看流表；在 ns1/ns2 上 `ip netns exec ns1 tcpdump -i p1 -n -l -c 3 icmp`；ns0 执行 `ip netns exec ns0 ping -c 3 192.168.2.101`。改源 IP 时 ns1 抓到 9.181.137.1，ping 100% 丢包；重定向后 ns2 的 tcpdump 抓到 ICMP，ping 100% 丢包。\n（注意 del-flows 会删除默认 table-miss，需要补回 `ovs-ofctl add-flow ovs-switch \"priority=0,actions=normal\"`。）",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "c25",
@@ -861,7 +922,8 @@ window.QUIZ_BANK = [
    "物理隔离"
   ],
   "answer": 0,
-  "explain": "5 个基本特征：自助服务、广泛的网络访问、资源池化、快速弹性、计费服务。"
+  "explain": "5 个基本特征：自助服务、广泛的网络访问、资源池化、快速弹性、计费服务。",
+  "hot": true
  },
  {
   "id": "c26",
@@ -875,7 +937,8 @@ window.QUIZ_BANK = [
    "混合云"
   ],
   "answer": 2,
-  "explain": "社区云：云端资源给固定几个单位用户使用，这些单位有相同诉求。"
+  "explain": "社区云：云端资源给固定几个单位用户使用，这些单位有相同诉求。",
+  "hot": true
  },
  {
   "id": "c27",
@@ -903,7 +966,8 @@ window.QUIZ_BANK = [
    "绝对独占硬件"
   ],
   "answer": 3,
-  "explain": "虚拟化的四个特性：抽象隔离、弹性伸缩、解耦、应用封装与迁移。"
+  "explain": "虚拟化的四个特性：抽象隔离、弹性伸缩、解耦、应用封装与迁移。",
+  "hot": true
  },
  {
   "id": "c29",
@@ -917,7 +981,8 @@ window.QUIZ_BANK = [
    "源代码托管"
   ],
   "answer": 3,
-  "explain": "IaaS 六个主要功能：资源抽象、负载管理、数据管理、资源部署、安全管理、计费管理。"
+  "explain": "IaaS 六个主要功能：资源抽象、负载管理、数据管理、资源部署、安全管理、计费管理。",
+  "hot": true
  },
  {
   "id": "c30",
@@ -931,7 +996,8 @@ window.QUIZ_BANK = [
    "兼容性与驱动"
   ],
   "answer": 0,
-  "explain": "SaaS 的两大问题：安全性（核心数据不希望第三方负责）、标准化（缺乏统一标准）。"
+  "explain": "SaaS 的两大问题：安全性（核心数据不希望第三方负责）、标准化（缺乏统一标准）。",
+  "hot": true
  },
  {
   "id": "c31",
@@ -973,7 +1039,8 @@ window.QUIZ_BANK = [
    "安全管理、安全技术、安全基础"
   ],
   "answer": 0,
-  "explain": "云基础标准：术语、参考架构、指南；其余三项分别是云资源、云服务、云安全标准的内容。"
+  "explain": "云基础标准：术语、参考架构、指南；其余三项分别是云资源、云服务、云安全标准的内容。",
+  "hot": true
  },
  {
   "id": "c34",
@@ -987,7 +1054,8 @@ window.QUIZ_BANK = [
    "送给本地网络栈"
   ],
   "answer": 0,
-  "explain": "CONTROLLER 把数据包送交控制器；ALL 泛洪、IN_PORT 从入端口发出、LOCAL 送本地网络栈。"
+  "explain": "CONTROLLER 把数据包送交控制器；ALL 泛洪、IN_PORT 从入端口发出、LOCAL 送本地网络栈。",
+  "hot": true
  },
  {
   "id": "c35",
@@ -1029,7 +1097,8 @@ window.QUIZ_BANK = [
    "Bridge、Port、Interface"
   ],
   "answer": 0,
-  "explain": "OVS 三组件：ovsdb-server（数据库）、ovs-vswitchd（核心，管线）、Forwarding Path（内核 datapath）。"
+  "explain": "OVS 三组件：ovsdb-server（数据库）、ovs-vswitchd（核心，管线）、Forwarding Path（内核 datapath）。",
+  "hot": true
  },
  {
   "id": "c38",
@@ -1043,7 +1112,8 @@ window.QUIZ_BANK = [
    "ovsdb-tool"
   ],
   "answer": 1,
-  "explain": "ovs-vsctl 配置数据库（网桥、端口）；ovs-ofctl 管流表；ovs-appctl 管理 ovs-vswitchd；ovsdb-tool 管数据库文件。"
+  "explain": "ovs-vsctl 配置数据库（网桥、端口）；ovs-ofctl 管流表；ovs-appctl 管理 ovs-vswitchd；ovsdb-tool 管数据库文件。",
+  "hot": true
  },
  {
   "id": "c39",
@@ -1057,7 +1127,8 @@ window.QUIZ_BANK = [
    "网页渲染与存储"
   ],
   "answer": 0,
-  "explain": "南向网络控制：链路发现和拓扑管理；策略制定和表项下发（主动 / 被动）。"
+  "explain": "南向网络控制：链路发现和拓扑管理；策略制定和表项下发（主动 / 被动）。",
+  "hot": true
  },
  {
   "id": "c40",
@@ -1071,7 +1142,8 @@ window.QUIZ_BANK = [
    "FTP"
   ],
   "answer": 0,
-  "explain": "北向接口主流实现：REST API（Ryu、Floodlight、OpenDaylight）；也有 RPC、Java API、SOAP 等。"
+  "explain": "北向接口主流实现：REST API（Ryu、Floodlight、OpenDaylight）；也有 RPC、Java API、SOAP 等。",
+  "hot": true
  },
  {
   "id": "c41",
@@ -1085,7 +1157,8 @@ window.QUIZ_BANK = [
    "必须使用 HTTPS"
   ],
   "answer": 0,
-  "explain": "无状态：每个请求必须包含服务器处理该请求所需的全部信息，服务器不保存会话上下文。"
+  "explain": "无状态：每个请求必须包含服务器处理该请求所需的全部信息，服务器不保存会话上下文。",
+  "hot": true
  },
  {
   "id": "c42",
@@ -1099,7 +1172,8 @@ window.QUIZ_BANK = [
    "RPC"
   ],
   "answer": 0,
-  "explain": "UnionFS 联合文件系统：镜像只读分层叠加，容器层可写，写时复制（COW）。"
+  "explain": "UnionFS 联合文件系统：镜像只读分层叠加，容器层可写，写时复制（COW）。",
+  "hot": true
  },
  {
   "id": "c43",
@@ -1113,7 +1187,8 @@ window.QUIZ_BANK = [
    "docker pull build"
   ],
   "answer": 0,
-  "explain": "docker build -t 名字:标签 .（最后的 . 表示构建上下文）。"
+  "explain": "docker build -t 名字:标签 .（最后的 . 表示构建上下文）。",
+  "hot": true
  },
  {
   "id": "c44",
@@ -1127,7 +1202,8 @@ window.QUIZ_BANK = [
    "docker run -d"
   ],
   "answer": 0,
-  "explain": "docker compose up -d 后台启动；docker compose down --volumes 停止并清理。"
+  "explain": "docker compose up -d 后台启动；docker compose down --volumes 停止并清理。",
+  "hot": true
  },
  {
   "id": "c45",
@@ -1155,7 +1231,8 @@ window.QUIZ_BANK = [
    "开放 80 端口"
   ],
   "answer": 0,
-  "explain": "daemon off 让 nginx 前台运行，容器才不会立刻退出（容器需要前台进程）。"
+  "explain": "daemon off 让 nginx 前台运行，容器才不会立刻退出（容器需要前台进程）。",
+  "hot": true
  },
  {
   "id": "c47",
@@ -1183,7 +1260,8 @@ window.QUIZ_BANK = [
    "65535"
   ],
   "answer": 0,
-  "explain": "table-miss 优先级为 0；priority 越大越优先；数值 65535 常见于端口号 CONTROLLER。"
+  "explain": "table-miss 优先级为 0；priority 越大越优先；数值 65535 常见于端口号 CONTROLLER。",
+  "hot": true
  },
  {
   "id": "c49",
@@ -1211,7 +1289,8 @@ window.QUIZ_BANK = [
    "打 VLAN tag"
   ],
   "answer": 0,
-  "explain": "mod_nw_src 修改源 IPv4 地址；实验里 ns1 抓到 9.181.137.1 > 192.168.2.101 的 ICMP。"
+  "explain": "mod_nw_src 修改源 IPv4 地址；实验里 ns1 抓到 9.181.137.1 > 192.168.2.101 的 ICMP。",
+  "hot": true
  },
  {
   "id": "c51",
@@ -1225,7 +1304,8 @@ window.QUIZ_BANK = [
    "修改源 IP"
   ],
   "answer": 0,
-  "explain": "push_vlan 打 tag（mod_vlan_vid:101 或 access 口出方向自动打 tag）；pop_vlan 剥 tag。"
+  "explain": "push_vlan 打 tag（mod_vlan_vid:101 或 access 口出方向自动打 tag）；pop_vlan 剥 tag。",
+  "hot": true
  },
  {
   "id": "c52",
@@ -1253,7 +1333,8 @@ window.QUIZ_BANK = [
    "mn -c"
   ],
   "answer": 0,
-  "explain": "mn --controller=remote,ip=…,port=6653 连外部控制器；mn -c 清理残留。"
+  "explain": "mn --controller=remote,ip=…,port=6653 连外部控制器；mn -c 清理残留。",
+  "hot": true
  },
  {
   "id": "j25",
@@ -1277,7 +1358,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。五大特征含计费服务。"
+  "explain": "正确。五大特征含计费服务。",
+  "hot": true
  },
  {
   "id": "j27",
@@ -1301,7 +1383,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确，全虚拟化不需要修改客户 OS。"
+  "explain": "正确，全虚拟化不需要修改客户 OS。",
+  "hot": true
  },
  {
   "id": "j29",
@@ -1313,7 +1396,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j30",
@@ -1325,7 +1409,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确（IaaS 用户可控制 OS 选择、存储空间、部署的应用等）。"
+  "explain": "正确（IaaS 用户可控制 OS 选择、存储空间、部署的应用等）。",
+  "hot": true
  },
  {
   "id": "j31",
@@ -1361,7 +1446,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确，是控制平面的两个任务。"
+  "explain": "正确，是控制平面的两个任务。",
+  "hot": true
  },
  {
   "id": "j34",
@@ -1373,7 +1459,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j35",
@@ -1385,7 +1472,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确（1.3/1.4 流表项结构）。"
+  "explain": "正确（1.3/1.4 流表项结构）。",
+  "hot": true
  },
  {
   "id": "j36",
@@ -1397,7 +1485,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误，反了：ovs-vsctl 配网桥/端口（数据库），ovs-ofctl 管流表。"
+  "explain": "错误，反了：ovs-vsctl 配网桥/端口（数据库），ovs-ofctl 管流表。",
+  "hot": true
  },
  {
   "id": "j37",
@@ -1409,7 +1498,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j38",
@@ -1421,7 +1511,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确：-p 宿主机端口:容器端口。"
+  "explain": "正确：-p 宿主机端口:容器端口。",
+  "hot": true
  },
  {
   "id": "j39",
@@ -1433,7 +1524,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误：EXPOSE 只是声明/文档，真正映射靠 docker run -p。"
+  "explain": "错误：EXPOSE 只是声明/文档，真正映射靠 docker run -p。",
+  "hot": true
  },
  {
   "id": "j40",
@@ -1445,7 +1537,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j41",
@@ -1493,7 +1586,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误：北向接口的标准化尚未形成业界公认标准。"
+  "explain": "错误：北向接口的标准化尚未形成业界公认标准。",
+  "hot": true
  },
  {
   "id": "j45",
@@ -1505,7 +1599,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j46",
@@ -1517,7 +1612,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确（属于 Modify-State）。"
+  "explain": "正确（属于 Modify-State）。",
+  "hot": true
  },
  {
   "id": "j47",
@@ -1529,7 +1625,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误：北向接口主流是 REST API。"
+  "explain": "错误：北向接口主流是 REST API。",
+  "hot": true
  },
  {
   "id": "j48",
@@ -1541,7 +1638,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确（我们实验中的真实踩坑）。"
+  "explain": "正确（我们实验中的真实踩坑）。",
+  "hot": true
  },
  {
   "id": "j49",
@@ -1553,7 +1651,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j50",
@@ -1565,7 +1664,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确。"
+  "explain": "正确。",
+  "hot": true
  },
  {
   "id": "j51",
@@ -1577,7 +1677,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确（对应 Send-Packet，Controller-to-Switch）。"
+  "explain": "正确（对应 Send-Packet，Controller-to-Switch）。",
+  "hot": true
  },
  {
   "id": "j52",
@@ -1589,7 +1690,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误：1.0 是单流表；1.1 起多级流表（流水线）+ 组表。"
+  "explain": "错误：1.0 是单流表；1.1 起多级流表（流水线）+ 组表。",
+  "hot": true
  },
  {
   "id": "j54",
@@ -1601,7 +1703,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 0,
-  "explain": "正确（写时复制、可写容器层）。"
+  "explain": "正确（写时复制、可写容器层）。",
+  "hot": true
  },
  {
   "id": "j55",
@@ -1613,7 +1716,8 @@ window.QUIZ_BANK = [
    "错误"
   ],
   "answer": 1,
-  "explain": "错误：它是提前下发（主动 / Proactive）；Packet-in 触发的才是被动。"
+  "explain": "错误：它是提前下发（主动 / Proactive）；Packet-in 触发的才是被动。",
+  "hot": true
  },
  {
   "id": "s21",
@@ -1629,7 +1733,8 @@ window.QUIZ_BANK = [
   "tag": "考点2 · IaaS 功能 / SaaS",
   "q": "简述 IaaS 的 6 个主要功能，以及 SaaS 的主要优点和面临的两大问题。",
   "answer": "**IaaS 的 6 个主要功能**：资源抽象、负载管理、数据管理、资源部署、安全管理、计费管理。\n**SaaS 优点**：成本低、迭代快、种类丰富。技术上——部署简单、无需购买硬件、无需 IT 人员；投资上——按月费、不用一次性投入；维护上——无需专门维护人员，可专注核心业务。\n**SaaS 面临的两大问题**：① 安全性（企业核心数据不希望由第三方负责）；② 标准化（缺乏统一标准）。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s23",
@@ -1637,7 +1742,8 @@ window.QUIZ_BANK = [
   "tag": "考点15 · SDN 四平面",
   "q": "写出 ONF SDN 体系的四个平面及各自作用，并说明 SDN 控制器的两个任务。",
   "answer": "**四个平面**：\n① 数据平面（转发平面）：由网元 → SDN Datapath 组成，负责转发和处理数据，多级流表驱动的转发模型；\n② 控制平面：SDN 控制器（网络操作系统），两个任务：**将 SDN 应用层的请求转换到 SDN Datapath**；**为 SDN 应用提供底层网络的抽象模型（状态或事件）**；\n③ 应用平面：SDN 应用逻辑 + 北向接口驱动，通过北向接口与控制器交互；\n④ 管理平面：负责网络设备的管理（配置、监控等）。\n两大接口：南向接口 CDPI（如 OpenFlow）；北向接口 NBI（主流 REST API）。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "s24",
@@ -1645,7 +1751,8 @@ window.QUIZ_BANK = [
   "tag": "考点13 · Mininet 命令",
   "q": "写出 Mininet 连接外部控制器的命令及常用参数、交互命令。",
   "answer": "**连接外部控制器**：`mn --controller=remote,ip=127.0.0.1,port=6653`\n**常用参数**：--topo linear,3（拓扑）、--switch ovsk（OVS 交换机）、--mac、--observe-links（自动下发 LLDP 发现拓扑）。\n**交互命令**：nodes、links、net、dump、pingall、pingallfull、iperf、h1 ping h2、xterm h1、exit。\n**清理**：mn -c。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "a04",
@@ -1653,7 +1760,8 @@ window.QUIZ_BANK = [
   "tag": "考点16 · 多级流表",
   "q": "结合 OpenFlow 1.3 的流水线（多级流表）回答：\n（1）说明一个报文从 table 0 开始的匹配过程（命中 / 未命中）；\n（2）写出流表项包括哪些字段；\n（3）table-miss 的作用是什么？",
   "answer": "**（1）匹配过程**：报文进入交换机后从 table 0 开始，按优先级从高到低逐条匹配。命中某流表项则更新计数器并执行其指令集：Apply-Actions（立即执行动作）、Write-Actions（写入动作集）、Write-Metadata、Goto-Table（跳到指定表继续匹配）、Clear-Actions、Meter 等；若该表没有匹配项，则查 table-miss 表项（priority=0，匹配所有）。\n**（2）流表项字段**（OF1.3/1.4）：匹配域、优先级、计数器、指令集、计时器、Cookie、Flags。\n**（3）table-miss 的作用**：当所有正常流表项都未命中时提供的兜底处理，动作可以是送控制器（CONTROLLER → Packet-in）、Goto-Table 或丢弃（DROP）；若没有 table-miss 表项，则默认丢弃。\n补充：OpenFlow 1.0 是单流表；1.1 起多级流表（流水线）＋组表；1.3 起计量表。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "a05",
@@ -1677,7 +1785,8 @@ window.QUIZ_BANK = [
   "tag": "考点5 · Compose HAProxy",
   "q": "用 Docker Compose 做一个 Web 负载均衡应用：HAProxy 做负载均衡，后端两个 httpd（web1、web2）。写出目录结构、haproxy.cfg 与 compose.yaml 的要点、启动与验证命令。",
   "answer": "**目录**：`web-haproxy/` 下 `compose.yaml`、`haproxy/haproxy.cfg`、`web1/index.html`、`web2/index.html`。\n**haproxy.cfg 要点**：`frontend http-in / bind *:80 / default_backend servers`；`backend servers / balance roundrobin / server web1 web1:80 check / server web2 web2:80 check`；可加 `listen stats / bind *:8080 / stats enable / stats uri /haproxy?stats`。\n**compose.yaml 要点**：\n```yaml\nservices:\n  haproxy:\n    image: haproxy:2.6\n    volumes: ['./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg']\n    ports: ['80:80','8080:8080']\n    depends_on: [web1, web2]\n  web1:\n    image: httpd:2.4\n    volumes: ['./web1:/usr/local/apache2/htdocs']\n  web2:\n    image: httpd:2.4\n    volumes: ['./web2:/usr/local/apache2/htdocs']\n```\n**启动验证**：`cd web-haproxy && docker compose up -d`；多次访问 http://localhost 看到 Web1/Web2 轮询；http://localhost:8080/haproxy?stats 看状态；`docker compose down --volumes` 清理。",
-  "explain": ""
+  "explain": "",
+  "hot": true
  },
  {
   "id": "e08",

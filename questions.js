@@ -848,5 +848,843 @@ window.QUIZ_BANK = [
   "q": "在实验四的 OVS 拓扑中（ovs-switch：p0→ofport 100、p1→101、p2→102），设计流表完成：\n（1）屏蔽所有以太网广播与 STP 协议的广播包；\n（2）把从 p0 进来的数据包源 IP 改为 9.181.137.1；\n（3）把所有 ICMP 报文重定向到 p2 端口。\n写出对应的 ovs-ofctl 命令，并说明如何验证。",
   "answer": "**（1）屏蔽广播与 STP**：\n```\novs-ofctl add-flow ovs-switch \"table=0,dl_src=01:00:00:00:00:00/01:00:00:00:00:00,actions=drop\"\novs-ofctl add-flow ovs-switch \"table=0,dl_dst=01:80:c2:00:00:00/ff:ff:ff:ff:ff:f0,actions=drop\"\n```\n（第一条：源 MAC 组播位为 1，匹配广播；第二条：STP 的保留组播地址。）\n**（2）改源 IP**：\n```\novs-ofctl add-flow ovs-switch \"priority=1,idle_timeout=0,in_port=100,actions=mod_nw_src:9.181.137.1,normal\"\n```\n**（3）重定向 ICMP 到 p2**：\n```\novs-ofctl add-flow ovs-switch \"priority=2,idle_timeout=0,dl_type=0x0800,nw_proto=1,actions=output:102\"\n```\n**验证**：`ovs-ofctl dump-flows ovs-switch` 看流表；在 ns1/ns2 上 `ip netns exec ns1 tcpdump -i p1 -n -l -c 3 icmp`；ns0 执行 `ip netns exec ns0 ping -c 3 192.168.2.101`。改源 IP 时 ns1 抓到 9.181.137.1，ping 100% 丢包；重定向后 ns2 的 tcpdump 抓到 ICMP，ping 100% 丢包。\n（注意 del-flows 会删除默认 table-miss，需要补回 `ovs-ofctl add-flow ovs-switch \"priority=0,actions=normal\"`。）",
   "explain": ""
+ },
+ {
+  "id": "c25",
+  "kind": "choice",
+  "tag": "考点1 · NIST 特征",
+  "q": "下列属于 NIST 云计算 5 个基本特征之一的是（　）。",
+  "options": [
+   "快速弹性",
+   "独立硬件",
+   "固定带宽",
+   "物理隔离"
+  ],
+  "answer": 0,
+  "explain": "5 个基本特征：自助服务、广泛的网络访问、资源池化、快速弹性、计费服务。"
+ },
+ {
+  "id": "c26",
+  "kind": "choice",
+  "tag": "考点1 · 部署模式",
+  "q": "云计算 4 种部署模式中，资源给有共同诉求（安全要求、使命、制度等）的固定几个单位使用的是（　）。",
+  "options": [
+   "公有云",
+   "私有云",
+   "社区云",
+   "混合云"
+  ],
+  "answer": 2,
+  "explain": "社区云：云端资源给固定几个单位用户使用，这些单位有相同诉求。"
+ },
+ {
+  "id": "c27",
+  "kind": "choice",
+  "tag": "考点1 · 云计算特点",
+  "q": "云计算的 6 个特点不包括（　）。",
+  "options": [
+   "可靠性较强",
+   "服务性",
+   "编程便利性",
+   "完全离线"
+  ],
+  "answer": 3,
+  "explain": "六个特点：可靠性较强、服务性、可用性高、经济性、多样性服务、编程便利性。"
+ },
+ {
+  "id": "c28",
+  "kind": "choice",
+  "tag": "考点2 · 虚拟化特性",
+  "q": "虚拟化的 4 个特性不包括（　）。",
+  "options": [
+   "抽象隔离",
+   "弹性伸缩",
+   "应用封装与迁移",
+   "绝对独占硬件"
+  ],
+  "answer": 3,
+  "explain": "虚拟化的四个特性：抽象隔离、弹性伸缩、解耦、应用封装与迁移。"
+ },
+ {
+  "id": "c29",
+  "kind": "choice",
+  "tag": "考点2 · IaaS 功能",
+  "q": "下列不属于 IaaS 主要功能的是（　）。",
+  "options": [
+   "资源抽象",
+   "负载管理",
+   "计费管理",
+   "源代码托管"
+  ],
+  "answer": 3,
+  "explain": "IaaS 六个主要功能：资源抽象、负载管理、数据管理、资源部署、安全管理、计费管理。"
+ },
+ {
+  "id": "c30",
+  "kind": "choice",
+  "tag": "考点1 · SaaS",
+  "q": "SaaS 目前面临的两大重要问题是（　）。",
+  "options": [
+   "安全性和标准化",
+   "性能与成本",
+   "延迟与带宽",
+   "兼容性与驱动"
+  ],
+  "answer": 0,
+  "explain": "SaaS 的两大问题：安全性（核心数据不希望第三方负责）、标准化（缺乏统一标准）。"
+ },
+ {
+  "id": "c31",
+  "kind": "choice",
+  "tag": "考点7 · 参考架构",
+  "q": "云计算参考架构自下而上由 6 部分组成，位于最底层的是（　）。",
+  "options": [
+   "云基础设施",
+   "云平台",
+   "云应用",
+   "云客户端"
+  ],
+  "answer": 0,
+  "explain": "自下而上：云基础设施 → 云存储 → 云平台 → 云应用 → 云服务 → 云客户端。"
+ },
+ {
+  "id": "c32",
+  "kind": "choice",
+  "tag": "考点7 · 标准研制方向",
+  "q": "《云计算综合标准化体系建设指南》的 29 个标准研制方向，4 个部分的数量分布是（　）。",
+  "options": [
+   "云基础 3、云资源 8、云服务 6、云安全 12",
+   "云基础 8、云资源 3、云服务 12、云安全 6",
+   "云基础 6、云资源 6、云服务 6、云安全 11",
+   "云基础 12、云资源 12、云服务 3、云安全 2"
+  ],
+  "answer": 0,
+  "explain": "29 个标准研制方向：云基础 3、云资源 8、云服务 6、云安全 12。"
+ },
+ {
+  "id": "c33",
+  "kind": "choice",
+  "tag": "考点7 · 云基础标准",
+  "q": "《指南》中「云基础标准」主要包括（　）。",
+  "options": [
+   "云计算术语、参考架构、指南",
+   "关键技术、资源管理、资源运维",
+   "服务采购、服务质量、计量计费",
+   "安全管理、安全技术、安全基础"
+  ],
+  "answer": 0,
+  "explain": "云基础标准：术语、参考架构、指南；其余三项分别是云资源、云服务、云安全标准的内容。"
+ },
+ {
+  "id": "c34",
+  "kind": "choice",
+  "tag": "考点16 · OpenFlow 端口",
+  "q": "OpenFlow 的保留端口 CONTROLLER 的作用是（　）。",
+  "options": [
+   "把数据包送交控制器",
+   "泛洪到所有端口",
+   "从入端口发出",
+   "送给本地网络栈"
+  ],
+  "answer": 0,
+  "explain": "CONTROLLER 把数据包送交控制器；ALL 泛洪、IN_PORT 从入端口发出、LOCAL 送本地网络栈。"
+ },
+ {
+  "id": "c35",
+  "kind": "choice",
+  "tag": "考点16 · 组表",
+  "q": "OpenFlow 组表（Group Table）的主要用途是（　）。",
+  "options": [
+   "组播、负载均衡、容灾备份",
+   "计费与认证",
+   "域名解析",
+   "流量加密"
+  ],
+  "answer": 0,
+  "explain": "组表：组播、负载均衡、容灾备份、聚合；组表类型 all / indirect / select / fast failover。"
+ },
+ {
+  "id": "c36",
+  "kind": "choice",
+  "tag": "考点16 · 计量表",
+  "q": "OpenFlow 计量表（Meter Table）的作用是（　）。",
+  "options": [
+   "实现 QoS（限速等）",
+   "记录端口 MAC",
+   "进行拓扑发现",
+   "防火墙规则匹配"
+  ],
+  "answer": 0,
+  "explain": "计量表：计量表号、计量带（Meter Bands）、计数器；实现 QoS（限速、DiffServ 等）。"
+ },
+ {
+  "id": "c37",
+  "kind": "choice",
+  "tag": "考点2 · OVS 组成",
+  "q": "Open vSwitch 的三个重要组件是（　）。",
+  "options": [
+   "ovsdb-server、ovs-vswitchd、Forwarding Path",
+   "ovs-vsctl、ovs-ofctl、ovs-appctl",
+   "Docker Engine、containerd、runc",
+   "Bridge、Port、Interface"
+  ],
+  "answer": 0,
+  "explain": "OVS 三组件：ovsdb-server（数据库）、ovs-vswitchd（核心，管线）、Forwarding Path（内核 datapath）。"
+ },
+ {
+  "id": "c38",
+  "kind": "choice",
+  "tag": "考点2 · OVS 命令",
+  "q": "下列命令中，用于查看/配置 OVS 流表的是（　）。",
+  "options": [
+   "ovs-vsctl",
+   "ovs-ofctl",
+   "ovs-appctl",
+   "ovsdb-tool"
+  ],
+  "answer": 1,
+  "explain": "ovs-vsctl 配置数据库（网桥、端口）；ovs-ofctl 管流表；ovs-appctl 管理 ovs-vswitchd；ovsdb-tool 管数据库文件。"
+ },
+ {
+  "id": "c39",
+  "kind": "choice",
+  "tag": "考点15 · SDN 控制器",
+  "q": "SDN 控制器的「南向网络控制」主要包括（　）。",
+  "options": [
+   "链路发现与拓扑管理、策略制定与表项下发",
+   "计费与认证",
+   "DNS 与 DHCP",
+   "网页渲染与存储"
+  ],
+  "answer": 0,
+  "explain": "南向网络控制：链路发现和拓扑管理；策略制定和表项下发（主动 / 被动）。"
+ },
+ {
+  "id": "c40",
+  "kind": "choice",
+  "tag": "考点20 · 北向接口",
+  "q": "SDN 北向接口的主流实现方式是（　）。",
+  "options": [
+   "REST API",
+   "SNMP",
+   "Telnet",
+   "FTP"
+  ],
+  "answer": 0,
+  "explain": "北向接口主流实现：REST API（Ryu、Floodlight、OpenDaylight）；也有 RPC、Java API、SOAP 等。"
+ },
+ {
+  "id": "c41",
+  "kind": "choice",
+  "tag": "考点20 · REST 约束",
+  "q": "REST 的「无状态（Stateless）」约束是指（　）。",
+  "options": [
+   "每个请求必须包含服务器处理该请求所需的全部信息",
+   "服务器必须保存会话状态",
+   "响应不能缓存",
+   "必须使用 HTTPS"
+  ],
+  "answer": 0,
+  "explain": "无状态：每个请求必须包含服务器处理该请求所需的全部信息，服务器不保存会话上下文。"
+ },
+ {
+  "id": "c42",
+  "kind": "choice",
+  "tag": "考点5 · UnionFS",
+  "q": "Docker 镜像分层与容器可写层利用的是（　）。",
+  "options": [
+   "UnionFS（联合文件系统）",
+   "NFS",
+   "iSCSI",
+   "RPC"
+  ],
+  "answer": 0,
+  "explain": "UnionFS 联合文件系统：镜像只读分层叠加，容器层可写，写时复制（COW）。"
+ },
+ {
+  "id": "c43",
+  "kind": "choice",
+  "tag": "考点5 · docker build",
+  "q": "构建镜像命令正确的是（　）。",
+  "options": [
+   "docker build -t my-nginx:1.0 .",
+   "docker build my-nginx",
+   "docker run -t build",
+   "docker pull build"
+  ],
+  "answer": 0,
+  "explain": "docker build -t 名字:标签 .（最后的 . 表示构建上下文）。"
+ },
+ {
+  "id": "c44",
+  "kind": "choice",
+  "tag": "考点5 · Compose",
+  "q": "用 Docker Compose 在后台启动整个项目的命令是（　）。",
+  "options": [
+   "docker compose up -d",
+   "docker compose start -f",
+   "docker ps",
+   "docker run -d"
+  ],
+  "answer": 0,
+  "explain": "docker compose up -d 后台启动；docker compose down --volumes 停止并清理。"
+ },
+ {
+  "id": "c45",
+  "kind": "choice",
+  "tag": "考点5 · Swarm 端口",
+  "q": "Docker Swarm 的集群管理端口是（　）。",
+  "options": [
+   "2377/tcp",
+   "4789/udp",
+   "7946/udp",
+   "6653/tcp"
+  ],
+  "answer": 0,
+  "explain": "Swarm：2377/tcp 集群管理、7946/udp 节点通信、4789/udp overlay 网络。"
+ },
+ {
+  "id": "c46",
+  "kind": "choice",
+  "tag": "考点5 · Dockerfile CMD",
+  "q": "Dockerfile 中 CMD [\"nginx\", \"-g\", \"daemon off;\"] 的作用是（　）。",
+  "options": [
+   "让 nginx 在前台运行，容器不退出",
+   "让 nginx 在后台运行",
+   "定义镜像名",
+   "开放 80 端口"
+  ],
+  "answer": 0,
+  "explain": "daemon off 让 nginx 前台运行，容器才不会立刻退出（容器需要前台进程）。"
+ },
+ {
+  "id": "c47",
+  "kind": "choice",
+  "tag": "考点12 · 排错",
+  "q": "实验四中 OVS 与 Floodlight 连接反复断开，正确的解决方法是（　）。",
+  "options": [
+   "ovs-vsctl set Bridge ovs-switch protocols=OpenFlow13",
+   "重启 Mininet",
+   "把控制器端口改为 8080",
+   "删除所有流表"
+  ],
+  "answer": 0,
+  "explain": "OVS 3.3.9 默认协商到 OF 1.4/1.5，Floodlight 1.2 只支持 1.3 → 限制 protocols=OpenFlow13。"
+ },
+ {
+  "id": "c48",
+  "kind": "choice",
+  "tag": "考点11 · table-miss",
+  "q": "OpenFlow 流表中 table-miss（优先级最低）表项的 priority 通常是（　）。",
+  "options": [
+   "0",
+   "1",
+   "32768",
+   "65535"
+  ],
+  "answer": 0,
+  "explain": "table-miss 优先级为 0；priority 越大越优先；数值 65535 常见于端口号 CONTROLLER。"
+ },
+ {
+  "id": "c49",
+  "kind": "choice",
+  "tag": "考点17 · VLAN",
+  "q": "执行 ovs-vsctl set Port p1 tag=101 后，端口 p1 成为（　）。",
+  "options": [
+   "VLAN 101 的 access 口",
+   "VLAN 101 的 trunk 口",
+   "镜像端口",
+   "链路聚合口"
+  ],
+  "answer": 0,
+  "explain": "set Port p1 tag=101 把 p1 设为 VLAN 101 的 access 口；出方向打 tag、入方向剥 tag。"
+ },
+ {
+  "id": "c50",
+  "kind": "choice",
+  "tag": "考点11 · 流表动作",
+  "q": "ovs-ofctl add-flow 的 action「mod_nw_src:9.181.137.1」表示（　）。",
+  "options": [
+   "把源 IP 地址改为 9.181.137.1",
+   "把目的 IP 改为 9.181.137.1",
+   "丢弃广播",
+   "打 VLAN tag"
+  ],
+  "answer": 0,
+  "explain": "mod_nw_src 修改源 IPv4 地址；实验里 ns1 抓到 9.181.137.1 > 192.168.2.101 的 ICMP。"
+ },
+ {
+  "id": "c51",
+  "kind": "choice",
+  "tag": "考点17 · trace",
+  "q": "ofproto/trace 输出的 Datapath actions 中出现 push_vlan(vid=101,pcp=0)，表示（　）。",
+  "options": [
+   "给报文加上 VLAN 101 的标签",
+   "剥掉 VLAN 标签",
+   "丢弃报文",
+   "修改源 IP"
+  ],
+  "answer": 0,
+  "explain": "push_vlan 打 tag（mod_vlan_vid:101 或 access 口出方向自动打 tag）；pop_vlan 剥 tag。"
+ },
+ {
+  "id": "c52",
+  "kind": "choice",
+  "tag": "考点17 · VXLAN",
+  "q": "VXLAN 的 VNI 字段有多少位？",
+  "options": [
+   "24 位",
+   "12 位",
+   "16 位",
+   "32 位"
+  ],
+  "answer": 0,
+  "explain": "VNI 24 位；VXLAN 用 UDP 4789；VTEP 是隧道端点。"
+ },
+ {
+  "id": "c53",
+  "kind": "choice",
+  "tag": "考点13 · Mininet",
+  "q": "用 Mininet 连接已运行的外部 Floodlight 控制器，正确命令是（　）。",
+  "options": [
+   "mn --controller=remote,ip=127.0.0.1,port=6653",
+   "mn --controller=none",
+   "mn --switch ovs",
+   "mn -c"
+  ],
+  "answer": 0,
+  "explain": "mn --controller=remote,ip=…,port=6653 连外部控制器；mn -c 清理残留。"
+ },
+ {
+  "id": "j25",
+  "kind": "judge",
+  "tag": "考点1 · 云计算",
+  "q": "云计算是继 20 世纪 80 年代大型机到客户端-服务器之后的又一次巨变。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确（云第一讲原文）。"
+ },
+ {
+  "id": "j26",
+  "kind": "judge",
+  "tag": "考点1 · NIST 特征",
+  "q": "NIST 的 5 个关键基本特征中包括「计费服务」。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。五大特征含计费服务。"
+ },
+ {
+  "id": "j27",
+  "kind": "judge",
+  "tag": "考点1 · 云计算特点",
+  "q": "云计算的 6 个特点包括：可靠性较强、服务性、可用性高、经济性、多样性服务、编程便利性。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确，与课件一致。"
+ },
+ {
+  "id": "j28",
+  "kind": "judge",
+  "tag": "考点3 · 全虚拟化",
+  "q": "全虚拟化的代表产品有 VMware Workstation 和早期版本的 VMware ESX。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确，全虚拟化不需要修改客户 OS。"
+ },
+ {
+  "id": "j29",
+  "kind": "judge",
+  "tag": "考点3 · 半虚拟化",
+  "q": "半虚拟化的典型代表是 Xen PV，它需要修改客户操作系统。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j30",
+  "kind": "judge",
+  "tag": "考点1 · IaaS",
+  "q": "IaaS 用户不需要管理底层基础设施，但能控制操作系统的选择和存储空间。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确（IaaS 用户可控制 OS 选择、存储空间、部署的应用等）。"
+ },
+ {
+  "id": "j31",
+  "kind": "judge",
+  "tag": "考点8 · 产业链",
+  "q": "中国云计算产业链的基础设施层处于产业链下游。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "错误：基础设施层、平台与软件层在上游，运行支撑层在中游，应用服务层在下游。"
+ },
+ {
+  "id": "j32",
+  "kind": "judge",
+  "tag": "考点7 · 生态系统",
+  "q": "我国云计算生态系统主要涉及硬件、软件、服务、网络、安全 5 个方面。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j33",
+  "kind": "judge",
+  "tag": "考点15 · 控制器任务",
+  "q": "SDN 控制器有两个任务：将 SDN 应用层的请求转换到 SDN Datapath；为 SDN 应用提供底层网络的抽象模型。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确，是控制平面的两个任务。"
+ },
+ {
+  "id": "j34",
+  "kind": "judge",
+  "tag": "考点11 · table-miss",
+  "q": "OpenFlow 流表中 table-miss 表项的 priority 通常为 0。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j35",
+  "kind": "judge",
+  "tag": "考点16 · 流表项",
+  "q": "OpenFlow 1.3 的流表项包含匹配域、优先级、计数器、指令集、计时器、Cookie、Flags。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确（1.3/1.4 流表项结构）。"
+ },
+ {
+  "id": "j36",
+  "kind": "judge",
+  "tag": "考点2 · OVS 命令",
+  "q": "ovs-vsctl 用于配置 OpenFlow 流表；ovs-ofctl 用于配置网桥和端口。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "错误，反了：ovs-vsctl 配网桥/端口（数据库），ovs-ofctl 管流表。"
+ },
+ {
+  "id": "j37",
+  "kind": "judge",
+  "tag": "考点13 · Mininet",
+  "q": "mn -c 可以清理 Mininet 残留的网桥和进程。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j38",
+  "kind": "judge",
+  "tag": "考点5 · Docker 端口",
+  "q": "docker run -d -p 8080:80 my-nginx 会把容器的 80 端口映射到宿主机的 8080 端口。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确：-p 宿主机端口:容器端口。"
+ },
+ {
+  "id": "j39",
+  "kind": "judge",
+  "tag": "考点5 · Dockerfile",
+  "q": "Dockerfile 里的 EXPOSE 指令会真的在宿主机上开放端口。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "错误：EXPOSE 只是声明/文档，真正映射靠 docker run -p。"
+ },
+ {
+  "id": "j40",
+  "kind": "judge",
+  "tag": "考点5 · Compose",
+  "q": "在 Docker Compose 的同一默认网络里，服务名可以直接解析为容器 IP。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j41",
+  "kind": "judge",
+  "tag": "考点5 · Swarm",
+  "q": "Docker Swarm 的集群管理端口是 2377/tcp。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确：2377/tcp 管理、7946/udp 节点通信、4789/udp overlay。"
+ },
+ {
+  "id": "j42",
+  "kind": "judge",
+  "tag": "考点17 · VXLAN",
+  "q": "VXLAN 的 VTEP 是隧道的端点，负责封装解封装二层帧。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j43",
+  "kind": "judge",
+  "tag": "考点17 · VXLAN",
+  "q": "VXLAN 两端配置的 options:key（VNI）必须一致才能互通。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j44",
+  "kind": "judge",
+  "tag": "考点15 · 北向接口",
+  "q": "ONF 的北向接口已经形成业界公认的统一标准。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "错误：北向接口的标准化尚未形成业界公认标准。"
+ },
+ {
+  "id": "j45",
+  "kind": "judge",
+  "tag": "考点14 · OpenFlow 消息",
+  "q": "OpenFlow 的 Hello 消息属于 Symmetric 消息。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j46",
+  "kind": "judge",
+  "tag": "考点14 · OpenFlow 消息",
+  "q": "OpenFlow 的 Flow-Mod 属于 Controller-to-Switch 消息。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确（属于 Modify-State）。"
+ },
+ {
+  "id": "j47",
+  "kind": "judge",
+  "tag": "考点15 · 北向接口",
+  "q": "SDN 北向接口的典型实现是 SNMP。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "错误：北向接口主流是 REST API。"
+ },
+ {
+  "id": "j48",
+  "kind": "judge",
+  "tag": "考点11 · 流表",
+  "q": "在实验四中，ovs-ofctl del-flows 会删掉默认的 table-miss，需要补回 priority=0,actions=normal，否则报文会被丢弃。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确（我们实验中的真实踩坑）。"
+ },
+ {
+  "id": "j49",
+  "kind": "judge",
+  "tag": "考点11 · trace",
+  "q": "ovs-appctl ofproto/trace 可以在不发真实数据包的情况下，推算报文在交换机中的处理过程。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j50",
+  "kind": "judge",
+  "tag": "考点20 · REST",
+  "q": "在 RESTful 规范中，PATCH 用于更新资源的部分属性。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确。"
+ },
+ {
+  "id": "j51",
+  "kind": "judge",
+  "tag": "考点14 · OpenFlow 消息",
+  "q": "OpenFlow 的 Packet-out 由控制器发出，会让交换机从指定端口发送数据包。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确（对应 Send-Packet，Controller-to-Switch）。"
+ },
+ {
+  "id": "j52",
+  "kind": "judge",
+  "tag": "考点16 · 多级流表",
+  "q": "OpenFlow 1.0 就支持多级流表。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "错误：1.0 是单流表；1.1 起多级流表（流水线）+ 组表。"
+ },
+ {
+  "id": "j54",
+  "kind": "judge",
+  "tag": "考点5 · 容器",
+  "q": "容器对文件的修改写入可写层，不影响镜像本身，也不影响其他容器。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "正确（写时复制、可写容器层）。"
+ },
+ {
+  "id": "j55",
+  "kind": "judge",
+  "tag": "考点12 · 流表下发",
+  "q": "Floodlight 的 staticflowentrypusher 属于被动（反应式）下发方式。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "错误：它是提前下发（主动 / Proactive）；Packet-in 触发的才是被动。"
+ },
+ {
+  "id": "s21",
+  "kind": "short",
+  "tag": "考点1 · 云计算特点",
+  "q": "写出云计算的 6 个特点，以及云计算演化的 4 个阶段。",
+  "answer": "**6 个特点**：可靠性较强、服务性、可用性高、经济性、多样性服务、编程便利性。\n**演化 4 阶段**：电厂模式 → 效用计算 → 网格计算 → 云计算。\n（发展阶段 5 个：理论完善 1959–2005 → 发展准备 2006–2009 → 稳步成长 2010–2012 → 高速发展 2013–2016 → 成熟稳定 2017–至今。）",
+  "explain": ""
+ },
+ {
+  "id": "s22",
+  "kind": "short",
+  "tag": "考点2 · IaaS 功能 / SaaS",
+  "q": "简述 IaaS 的 6 个主要功能，以及 SaaS 的主要优点和面临的两大问题。",
+  "answer": "**IaaS 的 6 个主要功能**：资源抽象、负载管理、数据管理、资源部署、安全管理、计费管理。\n**SaaS 优点**：成本低、迭代快、种类丰富。技术上——部署简单、无需购买硬件、无需 IT 人员；投资上——按月费、不用一次性投入；维护上——无需专门维护人员，可专注核心业务。\n**SaaS 面临的两大问题**：① 安全性（企业核心数据不希望由第三方负责）；② 标准化（缺乏统一标准）。",
+  "explain": ""
+ },
+ {
+  "id": "s23",
+  "kind": "short",
+  "tag": "考点15 · SDN 四平面",
+  "q": "写出 ONF SDN 体系的四个平面及各自作用，并说明 SDN 控制器的两个任务。",
+  "answer": "**四个平面**：\n① 数据平面（转发平面）：由网元 → SDN Datapath 组成，负责转发和处理数据，多级流表驱动的转发模型；\n② 控制平面：SDN 控制器（网络操作系统），两个任务：**将 SDN 应用层的请求转换到 SDN Datapath**；**为 SDN 应用提供底层网络的抽象模型（状态或事件）**；\n③ 应用平面：SDN 应用逻辑 + 北向接口驱动，通过北向接口与控制器交互；\n④ 管理平面：负责网络设备的管理（配置、监控等）。\n两大接口：南向接口 CDPI（如 OpenFlow）；北向接口 NBI（主流 REST API）。",
+  "explain": ""
+ },
+ {
+  "id": "s24",
+  "kind": "short",
+  "tag": "考点13 · Mininet 命令",
+  "q": "写出 Mininet 连接外部控制器的命令及常用参数、交互命令。",
+  "answer": "**连接外部控制器**：`mn --controller=remote,ip=127.0.0.1,port=6653`\n**常用参数**：--topo linear,3（拓扑）、--switch ovsk（OVS 交换机）、--mac、--observe-links（自动下发 LLDP 发现拓扑）。\n**交互命令**：nodes、links、net、dump、pingall、pingallfull、iperf、h1 ping h2、xterm h1、exit。\n**清理**：mn -c。",
+  "explain": ""
+ },
+ {
+  "id": "a04",
+  "kind": "analysis",
+  "tag": "考点16 · 多级流表",
+  "q": "结合 OpenFlow 1.3 的流水线（多级流表）回答：\n（1）说明一个报文从 table 0 开始的匹配过程（命中 / 未命中）；\n（2）写出流表项包括哪些字段；\n（3）table-miss 的作用是什么？",
+  "answer": "**（1）匹配过程**：报文进入交换机后从 table 0 开始，按优先级从高到低逐条匹配。命中某流表项则更新计数器并执行其指令集：Apply-Actions（立即执行动作）、Write-Actions（写入动作集）、Write-Metadata、Goto-Table（跳到指定表继续匹配）、Clear-Actions、Meter 等；若该表没有匹配项，则查 table-miss 表项（priority=0，匹配所有）。\n**（2）流表项字段**（OF1.3/1.4）：匹配域、优先级、计数器、指令集、计时器、Cookie、Flags。\n**（3）table-miss 的作用**：当所有正常流表项都未命中时提供的兜底处理，动作可以是送控制器（CONTROLLER → Packet-in）、Goto-Table 或丢弃（DROP）；若没有 table-miss 表项，则默认丢弃。\n补充：OpenFlow 1.0 是单流表；1.1 起多级流表（流水线）＋组表；1.3 起计量表。",
+  "explain": ""
+ },
+ {
+  "id": "a05",
+  "kind": "analysis",
+  "tag": "考点17 · VXLAN 排错",
+  "q": "两地 VTEP 已用 OVS 建好 VXLAN 隧道（options:key=100），但两边的 ns 内 ping 对端不通。请列出至少 3 个可能原因和对应的排查命令 / 方法。",
+  "answer": "可能的排查方向（任答 3 个）：\n① veth 两端或 OVS 端口/网桥没 up（默认 DOWN）→ `ip link`、`ip netns exec ns ip link`、`ovs-vsctl show`；\n② remote_ip 写错（应为对端 VTEP 的 IP）或两端 VNI（options:key）不一致 → `ovs-vsctl list interface vxlan0`；\n③ underlay 的 IP 网不通（VTEP 之间 ping 不通）→ 在宿主机 ping 对端 VTEP IP；\n④ 防火墙拦截了 VXLAN 的 UDP 4789 → iptables / firewall 检查放行；\n⑤ 主机未开 ip_forward，ns 的默认路由/网关 / IP 配错 → `ip route`、`sysctl net.ipv4.ip_forward`、`ip netns exec ns ip addr`；\n⑥ MTU 太小（VXLAN 会多封装 50 字节）→ 调小 MTU 或找支持大包；\n⑦ 用 `tcpdump -i vxlan0 -n` 看有没有封装后的 VXLAN 报文，在 `ovs-ofctl dump-flows br0` 看端口。",
+  "explain": ""
+ },
+ {
+  "id": "e06",
+  "kind": "design",
+  "tag": "考点17 · VLAN 与 trace",
+  "q": "在实验四的 OVS 拓扑中（p0=ofport 100、p1=101、p2=102），把 p1 设为 VLAN 101 的 access 口，并让从 p0 进入的无 tag 报文打上 VLAN 101 的 tag。写出配置命令，并说明用 ofproto/trace 正向（p0→p1）和反向（p1→p0）追踪会看到什么。",
+  "answer": "**命令**：\n```\novs-vsctl set Port p1 tag=101\novs-ofctl add-flow ovs-switch \"priority=3,in_port=100,dl_vlan=0xffff,actions=mod_vlan_vid:101,normal\"\novs-appctl ofproto/trace ovs-switch \"in_port=100,dl_src=<p0_MAC>,dl_dst=<p1_MAC>\" -generate\n```\n**正向 trace**：命中 priority=3 的流表项 → 执行 `mod_vlan_vid:101` → NORMAL；Datapath actions 中出现 `push_vlan(vid=101,pcp=0)`。\n**反向 trace**（in_port=101）：走默认 priority=0 NORMAL；因 p1 是 VLAN 101 的 access 口，出方向自动打 tag → 同样出现 `push_vlan(vid=101,pcp=0)`。\n对比：正向靠**流表显式**打 tag；反向靠**端口配置自动**打 tag。",
+  "explain": ""
+ },
+ {
+  "id": "e07",
+  "kind": "design",
+  "tag": "考点5 · Compose HAProxy",
+  "q": "用 Docker Compose 做一个 Web 负载均衡应用：HAProxy 做负载均衡，后端两个 httpd（web1、web2）。写出目录结构、haproxy.cfg 与 compose.yaml 的要点、启动与验证命令。",
+  "answer": "**目录**：`web-haproxy/` 下 `compose.yaml`、`haproxy/haproxy.cfg`、`web1/index.html`、`web2/index.html`。\n**haproxy.cfg 要点**：`frontend http-in / bind *:80 / default_backend servers`；`backend servers / balance roundrobin / server web1 web1:80 check / server web2 web2:80 check`；可加 `listen stats / bind *:8080 / stats enable / stats uri /haproxy?stats`。\n**compose.yaml 要点**：\n```yaml\nservices:\n  haproxy:\n    image: haproxy:2.6\n    volumes: ['./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg']\n    ports: ['80:80','8080:8080']\n    depends_on: [web1, web2]\n  web1:\n    image: httpd:2.4\n    volumes: ['./web1:/usr/local/apache2/htdocs']\n  web2:\n    image: httpd:2.4\n    volumes: ['./web2:/usr/local/apache2/htdocs']\n```\n**启动验证**：`cd web-haproxy && docker compose up -d`；多次访问 http://localhost 看到 Web1/Web2 轮询；http://localhost:8080/haproxy?stats 看状态；`docker compose down --volumes` 清理。",
+  "explain": ""
+ },
+ {
+  "id": "e08",
+  "kind": "design",
+  "tag": "考点5 · Swarm",
+  "q": "用 Docker Swarm 在三台 Linux 主机上部署一个 3 副本的 nginx 服务，并演示扩容、滚动更新和清理。写出命令。",
+  "answer": "**初始化集群**（manager）：`docker swarm init --advertise-addr <MANAGER_IP>`（记下 join 令牌）\n**加入节点**（worker1/worker2）：`docker swarm join --token <TOKEN> <MANAGER_IP>:2377`\n**查看节点**：`docker node ls`（Manager / Worker，状态 Ready）\n**部署服务**：`docker service create --name web --replicas 3 -p 80:80 nginx`\n**查看**：`docker service ls`、`docker service ps web`、`curl <任意节点IP>`（Routing Mesh 负载均衡）\n**扩容**：`docker service scale web=5`\n**滚动更新**：`docker service update --image nginx:1.25 --update-parallelism 2 --update-delay 10s web`\n**清理**：`docker service rm web`；worker `docker swarm leave`；manager `docker swarm leave --force`\n端口：2377/tcp（管理）、7946/udp（节点通信）、4789/udp（overlay）。",
+  "explain": ""
  }
 ];

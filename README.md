@@ -20,3 +20,5 @@
 ## 本地打开
 
 直接用浏览器打开 `index.html` 即可；或在本目录 `python -m http.server` 后访问。
+
+- 题尾 ⭐ = xmind 总结里标星（star-red / star-green）的重点考点（共 108 题）
